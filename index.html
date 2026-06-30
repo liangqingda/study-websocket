@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>websocket学习</title>
+</head>
+<body>
+  
+  <script>
+    // 创建websocket对象
+    const socket = new WebSocket('ws://localhost:3000');
+    // 监听open，当websocket和服务连接成功时就会触发
+    socket.addEventListener('open', function() {
+      console.log('socket连接成功');
+    });
+    document.onclick = () => {
+      socket.send('发送数据');
+    };
+    document.ondblclick = () => {
+      socket.close();
+    }
+  </script>
+
+</body>
+</html>

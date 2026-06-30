@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/socket.io/socket.io.js"></script>
+  <title>socket.io</title>
+</head>
+<body>
+  
+  <script>
+
+    // 连接socket服务，参数：服务器地址
+    const socket = io('http://localhost:3000');
+    socket.on('send', data => {
+      console.log('服务端发过来的数据：', data);
+    });
+    document.onclick = () => {
+      socket.emit('some');
+    }
+  </script>
+
+</body>
+</html>
